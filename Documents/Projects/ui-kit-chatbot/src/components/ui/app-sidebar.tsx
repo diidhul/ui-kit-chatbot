@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/sidebar";
 import Logo from "@/components/ui/Logo";
 import { Button } from "./Button";
-import { Gem, Search, FilePlusCorner } from "lucide-react";
+import { Gem, Search, FilePlusCorner, FolderPlus } from "lucide-react";
 import { NavUser } from "./nav-user";
 
 // --- 1. DEFINISI PROPS NAVUSER ---
@@ -32,45 +32,47 @@ const AppSidebar = () => {
           <SidebarTrigger variant="secondary" />
         </div>
       </SidebarHeader>
+
+      <SidebarGroup className="flex" />
       <SidebarContent>
-        <SidebarGroup />
-        <SidebarContent className="gap-2">
-          <Button
-            variant="secondary"
-            className="flex items-center justify-between grid-cols-2 "
-          >
-            <div className="flex items-center gap-2.5 py-2">
-              <FilePlusCorner size={90} />
-              <span>New Chat</span>
-            </div>
-            <div>⌘C</div>
-          </Button>
-          <Button
-            variant="secondary"
-            className="flex items-center justify-between grid-cols-2"
-          >
-            <div className="flex items-center gap-2.5 py-2">
-              <Search />
-              <span>Search Chats</span>
-            </div>
-            <div>⌘C</div>
-          </Button>
-        </SidebarContent>
-        <SidebarGroup />
+        <Button className="flex items-center justify-between grid-cols-2 ">
+          <div className="flex items-center gap-2.5 py-2">
+            <FilePlusCorner size={90} />
+            <h6>New Chat</h6>
+          </div>
+          <div>⌘C</div>
+        </Button>
+        <Button className="flex items-center justify-between grid-cols-2">
+          <div className="flex items-center gap-2.5 py-2">
+            <Search />
+            <h6>Search Chats</h6>
+          </div>
+          <div>⌘C</div>
+        </Button>
       </SidebarContent>
-      <SidebarFooter className="gap-0">
-        <Button
-          variant="secondary"
-          className="flex items-center justify-between grid-cols-2 "
-        >
+
+      <SidebarContent id="chat-history" className="grow-6">
+        <Button className="flex justify-between">
+          <span>Folders</span>
+          <FolderPlus color="#7f22fe" strokeWidth={2} />
+        </Button>
+
+        <Button className="flex justify-between ">
+          <span>Chat History</span> <div> </div>
+        </Button>
+      </SidebarContent>
+      <SidebarGroup />
+
+      <SidebarFooter className="grid-cols-1 gap-2 pb-5 ">
+        <Button className="flex items-center justify-between grid-cols-2 ">
           <div className="flex items-center gap-2.5">
-            <Gem className="text-[#364153]" />
-            <span>Go Premium Today</span>
+            <Gem className="text-[#697282]" />
+            <span className="text-[#697282]">Go Premium Today</span>
           </div>
           <br />
           <h6> ›</h6>
         </Button>
-        <br />
+
         <NavUser user={userData} />
       </SidebarFooter>
     </Sidebar>

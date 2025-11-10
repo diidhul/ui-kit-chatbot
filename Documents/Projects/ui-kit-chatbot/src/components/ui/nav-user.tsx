@@ -42,6 +42,7 @@ export function NavUser({
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton
+              variant="outline"
               size="lg"
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
@@ -50,7 +51,9 @@ export function NavUser({
                 <AvatarFallback className="rounded-lg">CN</AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-sm leading-tight text-left">
-                <span className="font-medium truncate">{user.name}</span>
+                <span className="font-medium truncate text-[#697282]">
+                  {user.name}
+                </span>
                 <span className="text-xs truncate text-muted-foreground">
                   {user.email}
                 </span>

@@ -182,14 +182,14 @@
     letter-spacing: var(--font-letter-spacing-normal);
   }
   h6 {
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-xxs);
     line-height: var(--line-height-xs);
-    font-weight: var(--font-weight-bold);
     letter-spacing: var(--font-letter-spacing-normal);
+    color: var(--text-base-tertiary);
   }
 
   span {
-    color: var(--text-base-secondary);
+    /* blom di isi apapun :) */
   }
 }
 
